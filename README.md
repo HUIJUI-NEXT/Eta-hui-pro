@@ -1,6 +1,6 @@
 # Eta-hui-pro
 
-![Eta-hui-pro 应用图标](images/launcher.png)
+![Eta-hui-pro 应用图标](images/app-icon.jpg)
 
 Eta-hui-pro 是面向 Android 的 Eta 增强版，重点优化了专业对话、模型选择、思考强度、工作区权限、任务回顾和玻璃化界面。项目基于 [Eta](https://github.com/Mangi-11/Eta)，由 HUIJUI-NEXT 组织维护。
 
