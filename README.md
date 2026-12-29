@@ -74,6 +74,10 @@ Eta-hui-pro 是面向 Android 的 Eta 增强版，重点优化了专业对话、
 
 这个仓库适合用来了解产品定位、界面结构和使用方式。发布内容包括多语言说明、截图、更新入口和反馈方式。构建产物、私有服务配置、密钥、签名文件和内部构建脚本保留在发布者的本地环境中。
 
+## 当前发布
+
+[Eta-hui-pro 4.0.8](https://github.com/HUIJUI-NEXT/Eta-hui-pro/releases/tag/v4.0.8) 的下载页只提供一个包含两个 APK 的压缩包和对应的 SHA256 校验文件。
+
 ## 反馈和交流
 
 - [加入 QQ 交流群](https://qm.qq.com/q/8oz3e5ZfFe)
