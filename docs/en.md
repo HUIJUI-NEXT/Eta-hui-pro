@@ -1,92 +1,39 @@
-**Languages**  [简体中文](../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [日本語](ja.md) · [Русский](ru.md) · [한국어](ko.md)
+# Eta HUI Pro · Open-source UI edition
 
-# Eta-hui-pro
+[简体中文](../README.md) · [繁體中文](zh-Hant.md) · **English** · [日本語](ja.md) · [Русский](ru.md) · [한국어](ko.md)
 
-Eta-hui-pro is an enhanced Android client built on [Eta](https://github.com/Mangi-11/Eta) and maintained by the HUIJUI-NEXT organization. It focuses on professional conversations, clear model controls, reasoning effort feedback, workspace permissions, task reviews, and a background with translucent glass cards.
+[![GNU GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-4263C7)](../LICENSE) [![Eta 4.0.4](https://img.shields.io/badge/Eta-4.0.4-465270)](https://github.com/Mangi-11/Eta/tree/90e8f7316d2c44d7ee700db83f53b01c66cdad97) ![Android 14+](https://img.shields.io/badge/Android-14%2B-2A8667)
 
-This repository contains the project overview, usage notes, multilingual documentation, and screenshots. It does not publish the HUI APK, API keys, signing files, or the complete modified source tree. The upstream project and license are available at [Mangi-11/Eta](https://github.com/Mangi-11/Eta) and [GNU GPL v3](https://github.com/Mangi-11/Eta/blob/main/LICENSE).
+This edition brings HUI Pro’s light and dark palettes, translucent cards, chat layout and sidebar styling to the official Eta 4.0.4 codebase. Model calls, task execution, permissions and storage retain their upstream implementations.
 
-## Requirements
+> Building this repository produces Eta 4.0.4 with the HUI interface changes. The additional HUI Pro features are excluded, so this source cannot reproduce the full 4.0.8 APKs.
 
-- Android 14 or later
-- An ARM64 device
-- An API key configured by the user for the selected model provider
+[Review the 52-file UI diff](https://github.com/HUIJUI-NEXT/Eta-hui-pro/commit/5796ab59bab65a896e9b425bcbe9a5145c1c8c30) · [Verification and tests](UI-CHANGES.md) · [EtaCard.kt](../app/src/main/kotlin/io/github/mangi/eta/ui/components/EtaCard.kt)
 
-## Professional conversations
+## Design references
 
-The professional conversation view keeps the work request, model controls, permissions, and task state in one place. Model selection and reasoning effort are separate controls. Tapping the model control opens the model list. Tapping the reasoning slider changes the effort level and shows live visual feedback. Neither control redirects to the provider screen.
+These images show the original HUI Pro design. Some interactions shown here, including the wallpaper picker, reasoning controls and workspace actions, are outside the scope of the visual changes.
 
-The available models, effort levels, and request parameters are determined by the selected provider. The application does not promise a model that the provider does not expose.
+| Home | Chat | Settings |
+| :---: | :---: | :---: |
+| ![Home](../images/home-glass-dark.png) | ![Chat](../images/chat-pro-glass-dark.png) | ![Settings](../images/settings-glass.png) |
 
-## Workspace permissions and task review
+## Build locally
 
-Permissions can be chosen per conversation.
+Use JDK 25, Android SDK Platform 37.2 and the included Gradle Wrapper. The debug build targets ARM64 devices running Android 14 or later.
 
-| Permission | Intended use |
-| --- | --- |
-| View only | Read and analyze files without modifying the workspace |
-| Workspace changes | Edit files inside the selected workspace |
-| Full access | Use only for a task that has been explicitly trusted |
+```sh
+git clone https://github.com/HUIJUI-NEXT/Eta-hui-pro.git
+cd Eta-hui-pro
+./gradlew :app:assembleDebug
+```
 
-After a task finishes, the conversation can show which files were read, changed, or used during the task. This makes it easier to review the result and ask for a focused follow-up.
+Windows PowerShell · `.\gradlew.bat :app:assembleDebug`
 
-## Background wallpaper and glass cards
-
-The wallpaper belongs to the application background. Glass cards belong to content containers. They are configured separately, so changing the wallpaper does not turn the cards into opaque image panels. The cards keep translucent surfaces, rounded corners, and background blur while preserving readable text and controls.
-
-## BYOK and data responsibility
-
-Eta-hui-pro uses a BYOK model. The user supplies the provider API key. Pricing, request logging, retention, and model behavior are governed by the selected provider. Never place an API key in a screenshot, issue, or public message.
-
-## GitHub update notification
-
-The app checks the public version information at [HUIJUI-NEXT/Eta-hui-pro](https://github.com/HUIJUI-NEXT/Eta-hui-pro). When a newer version is found, the app shows an update notice. Selecting the notice opens the GitHub update page so the user can read what changed.
-
-## Screenshot guide
-
-The screenshots mainly show a Simplified Chinese interface. They document the layout and interaction structure. The update notice uses demonstration data.
-
-<table>
-  <tr>
-    <td><img src="../images/home-glass-dark.png" alt="Home background wallpaper and glass cards" width="260"></td>
-    <td><img src="../images/chat-pro-glass-dark.png" alt="Professional conversation view" width="260"></td>
-    <td><img src="../images/chat-pro-details.png" alt="Task details and review" width="260"></td>
-  </tr>
-  <tr>
-    <td align="center">Home background and glass cards</td>
-    <td align="center">Professional conversation</td>
-    <td align="center">Task details and review</td>
-  </tr>
-  <tr>
-    <td><img src="../images/dock-model-dark.png" alt="Independent model selection panel" width="260"></td>
-    <td><img src="../images/dock-effort-dark.png" alt="Reasoning effort slider" width="260"></td>
-    <td><img src="../images/access-dark.png" alt="Conversation permission selection" width="260"></td>
-  </tr>
-  <tr>
-    <td align="center">Model selection</td>
-    <td align="center">Reasoning effort</td>
-    <td align="center">Conversation permissions</td>
-  </tr>
-  <tr>
-    <td><img src="../images/code-wrapped.png" alt="Wrapped long code lines" width="260"></td>
-    <td><img src="../images/settings-glass.png" alt="Wallpaper and glass style settings" width="260"></td>
-    <td><img src="../images/update.png" alt="GitHub update notice" width="260"></td>
-  </tr>
-  <tr>
-    <td align="center">Code presentation and wrapping</td>
-    <td align="center">Wallpaper and glass style</td>
-    <td align="center">Update notice and update page</td>
-  </tr>
-</table>
-
-## Feedback and license
-
-- [Join the QQ group](https://qm.qq.com/q/8oz3e5ZfFe)
-- [Project page and sponsorship](https://huijui123neo.github.io/)
-- When reporting a problem, include the device model, Android version, app version, and reproduction steps.
-
-Eta-hui-pro is based on Eta. Any use, modification, or redistribution must follow the upstream GPL v3 license and the terms of the selected model provider.
+APK · `app/build/outputs/apk/debug/`
 
 ---
 
-**Languages**  [简体中文](../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [日本語](ja.md) · [Русский](ru.md) · [한국어](ko.md)
+Eta © 2026 [蛮吉 (Mangi-11)](https://github.com/Mangi-11/Eta) · HUI Pro UI · HUIJUI-NEXT · 2026-12-30
+
+[GNU GPL v3.0](../LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Eta README](../README_EN.md)
