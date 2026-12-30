@@ -7,7 +7,7 @@
 | 阶段 | 可核对的内容 |
 | --- | --- |
 | [官方快照](https://github.com/Mangi-11/Eta/tree/90e8f7316d2c44d7ee700db83f53b01c66cdad97) | 上游提交 `90e8f7316d2c44d7ee700db83f53b01c66cdad97`，Git 根目录对象 `caabf16735e71b3dcc9e2c5b77e5ad47f95f4e6e` |
-| [导入源码](https://github.com/HUIJUI-NEXT/Eta-hui-pro/commit/5ae38645bdb4b79a7b61be97267c32a46aff2f9e) | `app/`、`gradle/`、`scripts/`、Gradle 配置、版本和许可证与上游一致。中文介绍另存为 `README_UPSTREAM.md`。此仓库没有启用上游的构建和发布工作流。 |
+| [导入源码](https://github.com/HUIJUI-NEXT/Eta-hui-pro/commit/5ae38645bdb4b79a7b61be97267c32a46aff2f9e) | `app/`、`gradle/`、`scripts/`、Gradle 配置、版本和许可证与上游一致。中文介绍另存为 `README_UPSTREAM.md`。本次界面提交没有新增发布工作流，公开 Release 草稿由维护者手工管理。 |
 | [界面改动](https://github.com/HUIJUI-NEXT/Eta-hui-pro/commit/5796ab59bab65a896e9b425bcbe9a5145c1c8c30) | 仅修改 `app/src/main/kotlin/io/github/mangi/eta/ui/` 下 52 个 Kotlin 文件，其中 51 个原有文件和 1 个新文件。新增 409 行，删除 213 行。 |
 
 ## 从哪里看起
