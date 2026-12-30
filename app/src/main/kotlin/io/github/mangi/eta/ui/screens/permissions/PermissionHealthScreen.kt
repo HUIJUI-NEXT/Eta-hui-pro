@@ -14,7 +14,7 @@ import io.github.mangi.eta.ui.model.PermissionGroupUi
 import io.github.mangi.eta.ui.model.PermissionHealthAction
 import io.github.mangi.eta.ui.model.PermissionHealthItemUi
 import io.github.mangi.eta.ui.model.PermissionHealthUiState
-import top.yukonga.miuix.kmp.basic.Card
+import io.github.mangi.eta.ui.components.EtaCard
 import top.yukonga.miuix.kmp.basic.SmallTitle
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.preference.ArrowPreference
@@ -36,7 +36,7 @@ fun PermissionHealthScreen(
             if (groupItems.isNotEmpty()) {
                 item(key = "group_${group.name}") {
                     SmallTitle(stringResource(group.titleRes()))
-                    Card(
+                    EtaCard(
                         modifier = Modifier
                             .padding(horizontal = 12.dp)
                             .padding(bottom = 12.dp),

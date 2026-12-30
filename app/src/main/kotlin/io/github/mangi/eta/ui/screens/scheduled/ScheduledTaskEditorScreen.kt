@@ -77,7 +77,7 @@ import io.github.mangi.eta.ui.model.AgentModelPickerProjector
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import top.yukonga.miuix.kmp.basic.Card
+import io.github.mangi.eta.ui.components.EtaCard
 import top.yukonga.miuix.kmp.basic.NumberPicker
 import top.yukonga.miuix.kmp.basic.SmallTitle
 import top.yukonga.miuix.kmp.basic.Text
@@ -447,7 +447,7 @@ internal fun ScheduledTaskEditorScreen(
     ) {
         item(key = "basic_content") {
             SmallTitle(text = stringResource(R.string.scheduled_editor_section_content))
-            Card(
+            EtaCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 12.dp)
@@ -514,7 +514,7 @@ internal fun ScheduledTaskEditorScreen(
                 },
                 onCardSurface = false,
             )
-            Card(
+            EtaCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 12.dp)
@@ -581,7 +581,7 @@ internal fun ScheduledTaskEditorScreen(
 
         item(key = "delivery_section") {
             SmallTitle(text = stringResource(R.string.scheduled_editor_section_delivery))
-            Card(
+            EtaCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 12.dp)
@@ -604,7 +604,7 @@ internal fun ScheduledTaskEditorScreen(
         }
 
         item(key = "advanced_toggle") {
-            Card(
+            EtaCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 12.dp)
@@ -627,7 +627,7 @@ internal fun ScheduledTaskEditorScreen(
         if (showAdvanced) {
             item(key = "advanced_model") {
                 SmallTitle(text = stringResource(R.string.scheduled_editor_section_model))
-                Card(
+                EtaCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 12.dp)
@@ -654,7 +654,7 @@ internal fun ScheduledTaskEditorScreen(
 
             item(key = "advanced_caps") {
                 SmallTitle(text = stringResource(R.string.scheduled_editor_section_capabilities))
-                Card(
+                EtaCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 12.dp)
@@ -701,7 +701,7 @@ internal fun ScheduledTaskEditorScreen(
 
             item(key = "advanced_session") {
                 SmallTitle(text = stringResource(R.string.scheduled_editor_section_session_policy))
-                Card(
+                EtaCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 12.dp)

@@ -115,8 +115,8 @@ import top.yukonga.miuix.kmp.glass.glassPopupAnchor
 import top.yukonga.miuix.kmp.glass.glassPress
 import top.yukonga.miuix.kmp.glass.rememberGlassPopupAnchor
 import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.ArrowDown
 import top.yukonga.miuix.kmp.icon.symbol.Close
-import top.yukonga.miuix.kmp.icon.symbol.Send
 import top.yukonga.miuix.kmp.symbol.rememberSymbolPainter
 import top.yukonga.miuix.kmp.material.GlassDefaults
 import top.yukonga.miuix.kmp.material.GlassEdgeStrokes
@@ -356,18 +356,20 @@ internal fun AgentChatInputBar(
                 },
                 style = MiuixTheme.textStyles.footnote1,
                 color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
-                // 与输入框内正文同一起点（容器 10dp + 文本 8dp）。
-                modifier = Modifier.padding(start = 18.dp, end = 18.dp, bottom = 8.dp),
+                // 与输入框内正文同一起点。
+                modifier = Modifier.padding(start = 15.dp, end = 13.dp, bottom = 8.dp),
             )
         }
 
         val isDark = MiuixTheme.colorScheme.surface.luminance() < 0.5f
-        val inputBg = if (!isDark && MiuixTheme.colorScheme.surfaceContainer == MiuixTheme.colorScheme.surface) {
+        val inputBg = if (isDark) {
+            Color(0xFF2C2D31)
+        } else if (MiuixTheme.colorScheme.surfaceContainer == MiuixTheme.colorScheme.surface) {
             Color(0xFFF5F6F8)
         } else {
             MiuixTheme.colorScheme.surfaceContainer
         }
-        val defaultInputBorderColor = MiuixTheme.colorScheme.outline.copy(alpha = 0.5f)
+        val defaultInputBorderColor = MiuixTheme.colorScheme.onSurface.copy(alpha = if (isDark) 0.07f else 0.11f)
         val inputBorderColor by animateColorAsState(
             targetValue = when {
                 isHoldingSpeech && holdCancelling -> StatusError.copy(alpha = 0.45f)
@@ -378,7 +380,7 @@ internal fun AgentChatInputBar(
             label = "input_container_border",
         )
         val inputBorderWidth by animateDpAsState(
-            targetValue = if (isHoldingSpeech) 1.dp else 0.5.dp,
+            targetValue = if (isHoldingSpeech) 1.25.dp else 0.75.dp,
             animationSpec = tween(durationMillis = 160),
             label = "input_container_border_width",
         )
@@ -424,12 +426,12 @@ internal fun AgentChatInputBar(
                             Modifier
                         },
                     )
-                    .padding(horizontal = 10.dp, vertical = 8.dp),
+                    .padding(start = 9.dp, top = 9.dp, end = 7.dp, bottom = 6.dp),
             ) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .defaultMinSize(minHeight = 36.dp)
+                        .defaultMinSize(minHeight = 44.dp)
                         .padding(horizontal = 6.dp, vertical = 5.dp),
                     contentAlignment = Alignment.TopStart,
                 ) {
@@ -633,20 +635,19 @@ internal fun AgentChatInputBar(
                         }
 
                         val showPrimaryStop = isStreaming && !showStreamingSend
-                        val sendCircleSize = 32.dp
-                        val ink = MiuixTheme.colorScheme.onSurface.copy(alpha = 1f)
+                        val sendCircleSize = 34.dp
                         val sendButtonColor by animateColorAsState(
                             targetValue = when {
                                 showPrimaryStop -> MiuixTheme.colorScheme.onSurface
                                 canSend -> MiuixTheme.colorScheme.primary
-                                else -> ink.copy(alpha = if (isDark) 0.10f else 0.06f)
+                                else -> MiuixTheme.colorScheme.primary.copy(alpha = if (isDark) 0.28f else 0.17f)
                             },
                             animationSpec = tween(durationMillis = 160),
                             label = "send_button_color",
                         )
                         Box(
                             modifier = Modifier
-                                .size(36.dp)
+                                .size(42.dp)
                                 .clip(CircleShape)
                                 .combinedClickable(
                                     enabled = isStreaming || canSend,
@@ -691,7 +692,7 @@ internal fun AgentChatInputBar(
                                             if (stopIcon) {
                                                 MiuixIcons.Symbol.Close
                                             } else {
-                                                MiuixIcons.Symbol.Send
+                                                MiuixIcons.Symbol.ArrowDown
                                             },
                                         ),
                                         contentDescription = when {
@@ -699,11 +700,13 @@ internal fun AgentChatInputBar(
                                             isEditingMessage && preserveFollowingMessages -> stringResource(R.string.chat_save_message)
                                             else -> stringResource(R.string.chat_send)
                                         },
-                                        modifier = Modifier.size(if (stopIcon) 15.dp else 17.dp),
+                                        modifier = Modifier
+                                            .size(if (stopIcon) 16.dp else 19.dp)
+                                            .graphicsLayer { rotationZ = if (stopIcon) 0f else 180f },
                                         tint = when {
                                             stopIcon -> MiuixTheme.colorScheme.surface
                                             canSend -> MiuixTheme.colorScheme.onPrimary
-                                            else -> MiuixTheme.colorScheme.disabledOnSurface
+                                            else -> MiuixTheme.colorScheme.primary.copy(alpha = 0.62f)
                                         },
                                     )
                                 }

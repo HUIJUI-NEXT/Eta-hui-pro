@@ -40,9 +40,9 @@ internal fun TopBarBackdrop(
     val background = if (progressiveBackdrop != null) {
         val scrimBrush = remember(backgroundColor) {
             Brush.verticalGradient(
-                0f to backgroundColor.copy(alpha = 0.56f),
-                0.25f to backgroundColor.copy(alpha = 0.48f),
-                0.5f to backgroundColor.copy(alpha = 0.34f),
+                0f to backgroundColor.copy(alpha = 0.50f),
+                0.25f to backgroundColor.copy(alpha = 0.44f),
+                0.5f to backgroundColor.copy(alpha = 0.32f),
                 0.75f to backgroundColor.copy(alpha = 0.16f),
                 0.9f to backgroundColor.copy(alpha = 0.05f),
                 1f to Color.Transparent,
@@ -95,9 +95,9 @@ internal fun BottomBarBackdrop(
                 0f to Color.Transparent,
                 0.1f to backgroundColor.copy(alpha = 0.05f),
                 0.25f to backgroundColor.copy(alpha = 0.16f),
-                0.5f to backgroundColor.copy(alpha = 0.34f),
-                0.75f to backgroundColor.copy(alpha = 0.48f),
-                1f to backgroundColor.copy(alpha = 0.56f),
+                0.5f to backgroundColor.copy(alpha = 0.32f),
+                0.75f to backgroundColor.copy(alpha = 0.44f),
+                1f to backgroundColor.copy(alpha = 0.50f),
             )
         }
         captureModifier

@@ -232,7 +232,7 @@ fun AITypingIndicator(modifier: Modifier = Modifier) {
                 modifier = Modifier
                     .size(6.dp)
                     .graphicsLayer { alpha = phase.value?.let { pulseAlpha((it - offset + 1f) % 1f, minAlpha = 0.3f) } ?: 1f }
-                    .background(MiuixTheme.colorScheme.onSurfaceVariantSummary, CircleShape)
+                    .background(MiuixTheme.colorScheme.primary, CircleShape)
             )
         }
     }
@@ -554,13 +554,20 @@ private fun UserMessageBubble(
                         modifier = Modifier
                             .widthIn(max = maxBubbleWidth)
                             .clip(bubbleShape)
-                            .background(
-                                color = if (assistantOverlay) {
-                                    overlayBubbleColor
+                            .then(
+                                if (assistantOverlay) {
+                                    Modifier.background(overlayBubbleColor)
                                 } else {
-                                    MiuixTheme.colorScheme.surfaceContainer
+                                    val tint = remember(primaryColor, isDark) {
+                                        Brush.linearGradient(
+                                            listOf(
+                                                primaryColor.copy(alpha = if (isDark) 0.21f else 0.135f),
+                                                primaryColor.copy(alpha = if (isDark) 0.135f else 0.075f),
+                                            ),
+                                        )
+                                    }
+                                    Modifier.background(tint)
                                 },
-                                shape = bubbleShape,
                             )
                             .then(
                                 if (isEditing) {
@@ -639,11 +646,11 @@ private fun SelectMessageTextSheet(
     }
 }
 
-/** 单行时左侧呈完整半胶囊弧度，右下角保留利落的 4dp 对话收角。 */
+/** 单行时左侧呈完整半胶囊弧度，右下角保留 8dp 对话收角。 */
 private val UserBubbleShape = RoundedCornerShape(
     topStart = 22.dp,
     topEnd = 22.dp,
-    bottomEnd = 4.dp,
+    bottomEnd = 8.dp,
     bottomStart = 22.dp,
 )
 
@@ -867,6 +874,36 @@ private fun MessageTooltipAction(
 // ── Agent 结果 ───────────────────────────────────────────────────────
 
 @Composable
+private fun Modifier.answerSurface(): Modifier {
+    val shape = RoundedCornerShape(20.dp)
+    val tint = MiuixTheme.colorScheme.surfaceContainer
+    val dark = tint.luminance() < 0.5f
+    val edge = remember(dark) {
+        Brush.linearGradient(
+            listOf(
+                Color.White.copy(alpha = if (dark) 0.32f else 0.88f),
+                Color.White.copy(alpha = 0.07f),
+                Color.White.copy(alpha = if (dark) 0.16f else 0.54f),
+            ),
+        )
+    }
+    val shine = remember(dark) {
+        Brush.linearGradient(
+            listOf(
+                Color.White.copy(alpha = if (dark) 0.105f else 0.23f),
+                Color.Transparent,
+                Color.White.copy(alpha = 0.03f),
+            ),
+        )
+    }
+    return clip(shape)
+        .background(tint.copy(alpha = 0.84f))
+        .background(shine)
+        .border(0.85.dp, edge, shape)
+        .padding(horizontal = 15.dp, vertical = 12.dp)
+}
+
+@Composable
 private fun AgentMessageBlock(
     message: AgentMessageUi,
     allowSpeech: Boolean = false,
@@ -926,7 +963,8 @@ private fun AgentMessageBlock(
                 end = if (assistantOverlay) 16.dp else 20.dp,
                 top = 4.dp,
                 bottom = 6.dp,
-            ),
+            )
+            .then(if (assistantOverlay) Modifier else Modifier.answerSurface()),
     ) {
         when {
             message.content.isBlank() && message.isStreaming -> {

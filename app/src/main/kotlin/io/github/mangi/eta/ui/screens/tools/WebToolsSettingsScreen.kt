@@ -35,7 +35,7 @@ import io.github.mangi.eta.ui.components.StatusSuccess
 import io.github.mangi.eta.ui.components.currentGlassOverlayBackdrop
 import top.yukonga.miuix.kmp.basic.BasicComponent
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
-import top.yukonga.miuix.kmp.basic.Card
+import io.github.mangi.eta.ui.components.EtaCard
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.InfiniteProgressIndicator
 import top.yukonga.miuix.kmp.basic.SmallTitle
@@ -73,7 +73,7 @@ internal fun WebToolsSettingsScreen(onBack: () -> Unit) {
         item(key = "service") {
             Column {
                 SmallTitle(stringResource(R.string.web_tools_group_service))
-                Card(
+                EtaCard(
                     modifier = Modifier
                         .padding(horizontal = 12.dp)
                         .padding(bottom = 12.dp),
@@ -359,7 +359,7 @@ private fun WebSectionGroup(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     SmallTitle(title)
-    Card(
+    EtaCard(
         modifier = Modifier
             .padding(horizontal = 12.dp)
             .padding(bottom = 12.dp),

@@ -95,7 +95,7 @@ import java.text.NumberFormat
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
-import top.yukonga.miuix.kmp.basic.Card
+import io.github.mangi.eta.ui.components.EtaCard
 import top.yukonga.miuix.kmp.basic.CardDefaults
 import top.yukonga.miuix.kmp.basic.HorizontalDivider
 import top.yukonga.miuix.kmp.basic.Icon
@@ -948,7 +948,7 @@ private fun MemoryMarkdownEmptyCard(
     onStartEditing: () -> Unit,
 ) {
     val colors = MiuixTheme.colorScheme
-    Card(
+    EtaCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp)
@@ -1212,7 +1212,7 @@ private fun MemoryRawDocumentCard(
     val overLimit = volumeState.draftBytes > volumeState.maxBytes
     val focusRequester = remember { FocusRequester() }
 
-    Card(modifier = modifier.fillMaxWidth(), insideMargin = PaddingValues(0.dp)) {
+    EtaCard(modifier = modifier.fillMaxWidth(), insideMargin = PaddingValues(0.dp)) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()

@@ -55,7 +55,7 @@ import io.github.mangi.eta.ui.model.AgentToolsUiState
 import io.github.mangi.eta.ui.model.ToolGroupUi
 import io.github.mangi.eta.ui.model.projectToolGroups
 import kotlinx.coroutines.launch
-import top.yukonga.miuix.kmp.basic.Card
+import io.github.mangi.eta.ui.components.EtaCard
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
 import top.yukonga.miuix.kmp.basic.SmallTitle
 import top.yukonga.miuix.kmp.basic.Text
@@ -222,7 +222,7 @@ fun AgentToolsScreen(
                 }
                 if (pageFilterId == ALL_GROUP_FILTER) {
                     item(key = "capability-discovery") {
-                        Card(
+                        EtaCard(
                             modifier = Modifier
                                 .padding(horizontal = 12.dp)
                                 .padding(top = 4.dp, bottom = 8.dp),

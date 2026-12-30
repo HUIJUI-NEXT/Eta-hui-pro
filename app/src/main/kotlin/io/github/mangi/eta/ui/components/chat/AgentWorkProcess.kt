@@ -194,7 +194,7 @@ private fun AgentWorkHeader(
         else -> workSummaryText(summary)
     }
     val colors = MiuixTheme.colorScheme
-    val mutedInk = colors.onSurfaceVariantSummary
+    val mutedInk = if (working) colors.primary else colors.onSurfaceVariantSummary
     val iconInk = colors.onSurfaceVariantSummary
     Row(
         modifier = Modifier

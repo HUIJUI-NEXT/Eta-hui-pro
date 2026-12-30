@@ -67,6 +67,7 @@ import io.github.mangi.eta.ui.components.ScaffoldPage
 import io.github.mangi.eta.ui.components.currentGlassOverlayBackdrop
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
+import io.github.mangi.eta.ui.components.EtaCard
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.CardDefaults
 import top.yukonga.miuix.kmp.basic.Slider
@@ -205,7 +206,7 @@ internal fun AppearanceSettingsScreen(onBack: () -> Unit) {
 
         item(key = "appearance_color") {
             val backdrop = currentGlassOverlayBackdrop()
-            Card(
+            EtaCard(
                 modifier = Modifier
                     .padding(horizontal = 12.dp)
                     .padding(bottom = 12.dp),
@@ -272,7 +273,7 @@ internal fun AppearanceSettingsScreen(onBack: () -> Unit) {
 
         item(key = "appearance_interface") {
             SmallTitle(text = stringResource(R.string.appearance_group_interface))
-            Card(
+            EtaCard(
                 modifier = Modifier
                     .padding(horizontal = 12.dp)
                     .padding(bottom = 12.dp),
@@ -318,7 +319,7 @@ internal fun AppearanceSettingsScreen(onBack: () -> Unit) {
 
         item(key = "appearance_navigation") {
             SmallTitle(text = stringResource(R.string.appearance_group_navigation))
-            Card(
+            EtaCard(
                 modifier = Modifier
                     .padding(horizontal = 12.dp)
                     .padding(bottom = 12.dp),

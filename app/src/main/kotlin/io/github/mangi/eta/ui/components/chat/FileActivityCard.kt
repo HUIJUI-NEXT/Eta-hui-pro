@@ -241,12 +241,12 @@ internal fun FileActivityInlineCard(
             .fillMaxWidth()
             .squircleSurface(
                 color = colors.surfaceContainer,
-                cornerRadius = 12.dp,
+                cornerRadius = 16.dp,
             )
             .squircleBorder(
-                width = 0.5.dp,
-                color = colors.outline.copy(alpha = 0.45f),
-                cornerRadius = 12.dp,
+                width = 0.75.dp,
+                color = colors.onSurface.copy(alpha = 0.095f),
+                cornerRadius = 16.dp,
             ),
     ) {
         // 顶栏：精简路径 + 环境徽标 + 一键复制

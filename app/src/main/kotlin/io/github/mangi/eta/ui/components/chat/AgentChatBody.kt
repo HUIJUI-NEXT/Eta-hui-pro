@@ -1892,18 +1892,18 @@ private fun EmptyChatState(
                         }
                     } else {
                         Column(
-                            modifier = Modifier.padding(horizontal = 28.dp),
+                            modifier = Modifier.padding(horizontal = 16.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             EtaMascotLogo(compact = isCompactHeight)
-                            Spacer(modifier = Modifier.height(if (isCompactHeight) 10.dp else 16.dp))
+                            Spacer(modifier = Modifier.height(if (isCompactHeight) 4.dp else 10.dp))
                             Text(
                                 text = stringResource(resolveHomeGreetingRes(currentHour)),
                                 style = MiuixTheme.textStyles.title2.copy(
-                                    fontSize = if (isCompactHeight) 19.sp else 21.sp,
-                                    lineHeight = if (isCompactHeight) 25.sp else 28.sp,
-                                    fontWeight = FontWeight.Medium,
-                                    letterSpacing = (-0.2).sp,
+                                    fontSize = if (isCompactHeight) 20.sp else 25.sp,
+                                    lineHeight = if (isCompactHeight) 27.sp else 34.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    letterSpacing = (-0.5).sp,
                                 ),
                                 color = MiuixTheme.colorScheme.onSurface.copy(alpha = 0.88f),
                                 textAlign = TextAlign.Center,

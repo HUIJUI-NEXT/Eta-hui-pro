@@ -31,7 +31,7 @@ import io.github.mangi.eta.ui.components.DecimalDigits
 import io.github.mangi.eta.ui.state.CharacterLibraryStore
 import top.yukonga.miuix.kmp.basic.BasicComponent
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
-import top.yukonga.miuix.kmp.basic.Card
+import io.github.mangi.eta.ui.components.EtaCard
 import top.yukonga.miuix.kmp.basic.HorizontalDivider
 import top.yukonga.miuix.kmp.basic.Switch
 import top.yukonga.miuix.kmp.basic.Text
@@ -245,7 +245,7 @@ internal fun CharacterWorldbookSection(
                 inputTransformation = DecimalDigits,
                 keyboardOptions = NumberKeyboardOptions,
             )
-            Card(
+            EtaCard(
                 modifier = Modifier
                     .padding(horizontal = CharacterCardPadding)
                     .padding(bottom = 12.dp),
@@ -290,7 +290,7 @@ internal fun CharacterWorldbookSection(
                             )
                         }
                     }
-                    Card(
+                    EtaCard(
                         modifier = Modifier
                             .padding(horizontal = CharacterCardPadding)
                             .padding(bottom = 12.dp),

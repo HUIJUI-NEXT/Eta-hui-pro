@@ -117,6 +117,7 @@ import top.yukonga.miuix.kmp.icon.symbol.Clock
 import top.yukonga.miuix.kmp.symbol.VariableSymbol
 import top.yukonga.miuix.kmp.symbol.rememberSymbolPainter
 import io.github.mangi.eta.ui.components.rememberSymbolVector
+import top.yukonga.miuix.kmp.squircle.squircleBorder
 import top.yukonga.miuix.kmp.squircle.squircleSurface
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.utils.overScrollVertical
@@ -796,6 +797,11 @@ private fun PaneShortcutsSection(
             .squircleSurface(
                 color = cardColor,
                 cornerRadius = ConversationPanelMetrics.ShortcutCardCornerRadius,
+            )
+            .squircleBorder(
+                width = 0.75.dp,
+                color = colors.onSurface.copy(alpha = 0.08f),
+                cornerRadius = ConversationPanelMetrics.ShortcutCardCornerRadius,
             ),
     ) {
         entries.forEachIndexed { index, entry ->
@@ -818,7 +824,7 @@ private fun PaneShortcutsSection(
                     painter = rememberSymbolPainter(entry.icon),
                     contentDescription = null,
                     modifier = Modifier.size(ConversationPanelMetrics.ShortcutIconSize),
-                    tint = colors.onSurface.copy(alpha = 0.88f),
+                    tint = colors.primary,
                 )
                 Spacer(Modifier.width(ConversationPanelMetrics.ShortcutIconGap))
                 Text(
@@ -1434,8 +1440,7 @@ private fun ConversationHistoryRow(
     // 同色相透明度过渡：避免浅色纯白块与 Color.Transparent（透明黑 #00000000）在 Oklab 插值时经由深灰/黑灰闪现。
     val activeColor = when {
         selectionMode -> colors.primary.copy(alpha = if (isDark) 0.16f else 0.09f)
-        isDark -> Color.White.copy(alpha = 0.09f)
-        else -> conversationPaneCardColor()
+        else -> colors.primary.copy(alpha = if (isDark) 0.155f else 0.105f)
     }
     val highlightAlpha by animateFloatAsState(
         targetValue = if (isHighlighted) 1f else 0f,
@@ -1463,7 +1468,7 @@ private fun ConversationHistoryRow(
         cornerRadius = ConversationPanelMetrics.RowCornerRadius,
     )
 
-    val titleColor = colors.onSurface
+    val titleColor = if (isHighlighted) colors.primary else colors.onSurface
     val summaryColor = colors.onSurfaceVariantSummary
     val accentColor = colors.primary
     val avatarBorderColor = if (isDark) {

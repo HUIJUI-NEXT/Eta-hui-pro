@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -393,6 +394,7 @@ private fun HomeTopBar(
             GlassIconButton(
                 onClick = onOpenConversationPane,
                 backdrop = buttonBackdrop,
+                modifier = if (buttonBackdrop == null) Modifier.clip(CircleShape) else Modifier,
             ) {
                 Box {
                     Icon(
@@ -460,7 +462,7 @@ private fun TopBarOverflowMenu(
     GlassIconButton(
         onClick = { showMenu = true },
         backdrop = backdrop,
-        modifier = Modifier.glassPopupAnchor(
+        modifier = (if (backdrop == null) Modifier.clip(CircleShape) else Modifier).glassPopupAnchor(
             anchor = moreAnchor,
             cornerRadius = GlassTopAppBarDefaults.ButtonSize / 2,
             floating = true,

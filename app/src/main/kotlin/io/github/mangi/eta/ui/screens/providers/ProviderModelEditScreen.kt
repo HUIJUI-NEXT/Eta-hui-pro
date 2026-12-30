@@ -59,7 +59,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import top.yukonga.miuix.kmp.basic.BasicComponent
 import top.yukonga.miuix.kmp.basic.BasicComponentDefaults
-import top.yukonga.miuix.kmp.basic.Card
+import io.github.mangi.eta.ui.components.EtaCard
 import top.yukonga.miuix.kmp.basic.SmallTitle
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextButton
@@ -459,7 +459,7 @@ private fun ProviderModelEditContent(
     ) {
         item(key = "basic") {
             SmallTitle(text = stringResource(R.string.provider_i18n_model_section_basic))
-            Card(
+            EtaCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 12.dp)
@@ -566,7 +566,7 @@ private fun ProviderModelEditContent(
 
         item(key = "thinking") {
             SmallTitle(text = stringResource(R.string.provider_i18n_model_section_thinking))
-            Card(
+            EtaCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 12.dp)
@@ -624,7 +624,7 @@ private fun ProviderModelEditContent(
         if (allowProtocolOverride) {
             item(key = "protocol") {
                 SmallTitle(text = stringResource(R.string.provider_i18n_model_protocol_title))
-                Card(
+                EtaCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 12.dp)
@@ -715,7 +715,7 @@ private fun ProviderModelEditContent(
 
         if (!isNew) {
             item(key = "delete") {
-                Card(
+                EtaCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 12.dp)

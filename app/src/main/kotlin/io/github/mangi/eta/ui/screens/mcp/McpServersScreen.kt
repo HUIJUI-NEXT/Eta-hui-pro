@@ -59,7 +59,7 @@ import io.github.mangi.eta.ui.screens.tools.GroupBatchTogglePill
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import top.yukonga.miuix.kmp.basic.Card
+import io.github.mangi.eta.ui.components.EtaCard
 import top.yukonga.miuix.kmp.basic.SmallTitle
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextButton
@@ -389,7 +389,7 @@ internal fun McpServersScreen(
         item(key = "host") {
             val hostStatus by EtaMcpServerHost.status.collectAsStateWithLifecycle()
             SmallTitle(stringResource(R.string.mcp_group_local_service))
-            Card(
+            EtaCard(
                 modifier = Modifier
                     .padding(horizontal = 12.dp)
                     .padding(bottom = 12.dp),
@@ -439,7 +439,7 @@ internal fun McpServersScreen(
                     )
                 }
             }
-            Card(
+            EtaCard(
                 modifier = Modifier
                     .padding(horizontal = 12.dp)
                     .padding(bottom = 12.dp),

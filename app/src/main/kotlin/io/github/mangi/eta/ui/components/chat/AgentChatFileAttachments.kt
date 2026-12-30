@@ -9,6 +9,7 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -284,6 +285,7 @@ internal fun AgentAttachmentPickerButton(
                     buttonBottomPx = bounds.bottom
                 }
                 .clip(CircleShape)
+                .background(MiuixTheme.colorScheme.onSurface.copy(alpha = 0.068f))
                 .glassPress(buttonInteractionSource)
                 .combinedClickable(
                     interactionSource = buttonInteractionSource,
@@ -305,7 +307,7 @@ internal fun AgentAttachmentPickerButton(
                 painter = rememberSymbolPainter(MiuixIcons.Symbol.Add),
                 contentDescription = stringResource(R.string.ui_add_attachment_dba9e8),
                 modifier = Modifier
-                    .size(23.dp)
+                    .size(19.dp)
                     .glassPopupAnchorContent(popupAnchor),
                 tint = MiuixTheme.colorScheme.onSurface.copy(alpha = 0.72f),
             )

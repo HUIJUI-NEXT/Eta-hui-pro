@@ -1,5 +1,7 @@
 package io.github.mangi.eta.ui.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -7,16 +9,16 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.utils.PressFeedbackType
 
 @Composable
 internal fun FeatureCard(
@@ -28,15 +30,20 @@ internal fun FeatureCard(
     action: (@Composable () -> Unit)? = null,
     footer: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
-    Card(
+    EtaCard(
         modifier = modifier.heightIn(min = 136.dp),
         insideMargin = PaddingValues(16.dp),
-        pressFeedbackType = PressFeedbackType.Sink,
-        showIndication = true,
         onClick = onClick,
     ) {
         Row(Modifier.fillMaxWidth().heightIn(min = 40.dp), verticalAlignment = Alignment.CenterVertically) {
-            icon()
+            Box(
+                modifier = Modifier
+                    .background(MiuixTheme.colorScheme.primary.copy(alpha = 0.10f), RoundedCornerShape(14.dp))
+                    .padding(9.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                icon()
+            }
             Spacer(Modifier.weight(1f))
             action?.invoke()
         }
@@ -44,7 +51,7 @@ internal fun FeatureCard(
         Text(
             text = title,
             style = MiuixTheme.textStyles.body1,
-            fontWeight = FontWeight.Medium,
+            fontWeight = FontWeight.SemiBold,
             color = MiuixTheme.colorScheme.onSurfaceContainer,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,

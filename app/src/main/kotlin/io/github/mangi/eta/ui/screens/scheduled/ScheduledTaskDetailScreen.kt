@@ -47,7 +47,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import top.yukonga.miuix.kmp.basic.BasicComponent
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
-import top.yukonga.miuix.kmp.basic.Card
+import io.github.mangi.eta.ui.components.EtaCard
 import top.yukonga.miuix.kmp.basic.SmallTitle
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextButton
@@ -199,7 +199,7 @@ internal fun ScheduledTaskDetailScreen(
                 SmallTitle(text = stringResource(R.string.scheduled_detail_section_config))
             }
             item(key = "prompt_card") {
-                Card(
+                EtaCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 12.dp)
@@ -249,7 +249,7 @@ internal fun ScheduledTaskDetailScreen(
                     SmallTitle(text = stringResource(R.string.scheduled_detail_memo_title))
                 }
                 item(key = "memo_card") {
-                    Card(
+                    EtaCard(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 12.dp)
@@ -377,7 +377,7 @@ private fun TaskControlCard(
         else -> stringResource(R.string.scheduled_status_currently_paused)
     }
 
-    Card(
+    EtaCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp)
@@ -451,7 +451,7 @@ private fun RunTimelineItem(
     }
     val timeText = ScheduledTaskUiFormatting.formatTimestamp(run.startedAt, nowMs)
 
-    Card(
+    EtaCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 4.dp),

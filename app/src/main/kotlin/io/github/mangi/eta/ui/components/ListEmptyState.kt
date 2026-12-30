@@ -42,15 +42,15 @@ internal fun ListEmptyState(
         icon?.let {
             Box(
                 modifier = Modifier
-                    .size(48.dp)
-                    .squircleBackground(colors.surfaceContainerHigh, 16.dp),
+                    .size(54.dp)
+                    .squircleBackground(colors.primary.copy(alpha = 0.095f), 18.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
                     painter = rememberSymbolPainter(it),
                     contentDescription = null,
                     modifier = Modifier.size(24.dp),
-                    tint = colors.onSurfaceVariantSummary,
+                    tint = colors.primary,
                 )
             }
             Spacer(Modifier.height(6.dp))
@@ -58,7 +58,7 @@ internal fun ListEmptyState(
         Text(
             text = title,
             style = if (summary != null) MiuixTheme.textStyles.body1 else MiuixTheme.textStyles.body2,
-            fontWeight = if (summary != null) FontWeight.Medium else null,
+            fontWeight = if (summary != null) FontWeight.SemiBold else null,
             color = if (summary != null) colors.onSurface else colors.onSurfaceVariantSummary,
             textAlign = TextAlign.Center,
         )

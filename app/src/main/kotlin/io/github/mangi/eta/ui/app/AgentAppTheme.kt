@@ -15,7 +15,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
@@ -74,10 +73,10 @@ fun AgentAppTheme(
     }
 
     MiuixTheme(controller = controller) {
-        // MiuixTheme 的 LocalColors 持有原地更新的 mutableStateOf 属性；直接读取并派生纯黑配色，
+        // MiuixTheme 的 LocalColors 持有原地更新的 mutableStateOf 属性；直接读取并派生应用配色，
         // 让 Compose 快照跟踪所有 53 个色值字段，避免以可变 Colors 引用做 remember key 导致切换遗漏。
         val baseColors = MiuixTheme.colorScheme
-        val themedColors = applyPureBlackBackground(baseColors, appearance, isDark)
+        val themedColors = applyAppPalette(baseColors, appearance, isDark)
         val baseDensity = LocalDensity.current
         val effectiveScale = if (applyDensityScale) {
             normalizeAppearanceDensityScale(appearance.densityScale)
@@ -175,19 +174,12 @@ fun AgentAppTheme(
     }
 }
 
-private val DefaultLightHomePaneColor = Color(0xFFF3F3F3)
+private val DefaultLightHomeCanvasColor = Color(0xFFFAFBFF)
+private val DefaultLightHomePaneColor = Color(0xFFEBEFF6)
 private val DefaultDarkHomeCanvasColor = Color(0xFF141414)
-private val DefaultDarkHomePaneColor = Color(0xFF1C1C1C)
+private val DefaultDarkHomePaneColor = Color(0xFF181D28)
 
-/**
- * 首页聊天舞台的局部 Miuix 主题投影：
- * - 设置等二级页保留 Miuix 原生配色（经典深色下为 `#000000` + `#242424` 卡片）；
- * - 浅色下将 `surfaceVariant` 定为 Miuix 柔和浅灰（经典 `#F3F3F3` / Monet `surfaceContainer`），
- *   让白色玻璃按钮、搜索胶囊、快捷功能卡片与选中对话白块都能在浅灰底上通透浮起，避免白底叠白玻璃发灰；
- * - 经典深色下对齐 Miuix Monet 深色 HCT tone 阶梯，采用纯中性炭灰 `#141414` 作为阅读画布、
- *   `#1C1C1C` 作为侧边栏与轻卡片的 `surfaceVariant`，避免纯黑眩光并让 `surface` / `surfaceVariant` /
- *   `surfaceContainer` / `surfaceContainerHigh` 四层层级自然贯通所有 Miuix 与聊天组件。
- */
+/** 首页阅读区和侧栏采用不同深度的底色，动态配色沿用系统色阶。 */
 @Composable
 internal fun HomeChatTheme(content: @Composable () -> Unit) {
     val homeColors = resolveHomeChatColors(
@@ -209,15 +201,15 @@ internal fun resolveHomeChatColors(
     isDark: Boolean,
 ): Colors {
     if (!isDark) {
-        val lightPane = if (appearance.monetEnabled) {
-            baseColors.surfaceContainer
-        } else {
-            DefaultLightHomePaneColor
-        }
-        return baseColors.copy(surfaceVariant = lightPane)
+        if (appearance.monetEnabled) return baseColors.copy(surfaceVariant = baseColors.surfaceContainer)
+        return baseColors.copy(
+            background = DefaultLightHomeCanvasColor,
+            surface = DefaultLightHomeCanvasColor,
+            surfaceVariant = DefaultLightHomePaneColor,
+        )
     }
     val pureBlack = appearance.monetEnabled && appearance.pureBlackEnabled
-    val isClassicDark = !appearance.monetEnabled && baseColors.surface.luminance() <= 0.004f
+    val isClassicDark = !appearance.monetEnabled
     val canvas = when {
         pureBlack -> Color.Black
         isClassicDark -> DefaultDarkHomeCanvasColor
@@ -234,7 +226,7 @@ internal fun resolveHomeChatColors(
             background = canvas,
             surface = canvas,
             surfaceVariant = paneSurface,
-            // 对齐 Miuix Monet 深色阶梯（65% / 45%+），保证过程摘要、时间与细小操作图标在炭灰底上清晰易读。
+            // 摘要和小图标沿用两级文字透明度。
             onSurfaceVariantSummary = ink.copy(alpha = 0.65f),
             onSurfaceVariantActions = ink.copy(alpha = 0.48f),
         )
@@ -258,7 +250,7 @@ internal fun rememberAppearanceThemeColors(
         preserveSystemMode = false,
     ).currentColors()
     return remember(rawColors, appearance.monetEnabled, appearance.pureBlackEnabled, isDark) {
-        applyPureBlackBackground(rawColors, appearance, isDark)
+        applyAppPalette(rawColors, appearance, isDark)
     }
 }
 
@@ -305,7 +297,7 @@ private fun rememberAppearanceThemeController(
     }
 }
 
-private fun applyPureBlackBackground(
+private fun applyAppPalette(
     colors: Colors,
     appearance: AppearanceSettings,
     isDark: Boolean,
@@ -314,8 +306,32 @@ private fun applyPureBlackBackground(
         background = Color.Black,
         surface = Color.Black,
     )
-} else {
+} else if (appearance.monetEnabled) {
     colors
+} else if (isDark) {
+    colors.copy(
+        primary = Color(0xFFA2B6FF),
+        onPrimary = Color(0xFF102456),
+        surfaceContainer = Color(0xFF1C2230),
+        surfaceContainerHigh = Color(0xFF272E3F),
+        onSurface = Color(0xFFF1F3FB),
+        onSurfaceContainer = Color(0xFFF1F3FB),
+        onSurfaceVariantSummary = Color(0xFFB1BAD0),
+        onSurfaceVariantActions = Color(0xFF98A5C1),
+    )
+} else {
+    colors.copy(
+        primary = Color(0xFF3559CC),
+        onPrimary = Color.White,
+        surface = Color(0xFFF1F4FA),
+        background = Color(0xFFF1F4FA),
+        surfaceContainer = Color.White,
+        surfaceContainerHigh = Color(0xFFE7ECF6),
+        onSurface = Color(0xFF19233B),
+        onSurfaceContainer = Color(0xFF19233B),
+        onSurfaceVariantSummary = Color(0xFF586580),
+        onSurfaceVariantActions = Color(0xFF64718A),
+    )
 }
 
 private fun AppearancePaletteStyle.toMiuixPaletteStyle(): ThemePaletteStyle = when (this) {

@@ -39,7 +39,7 @@ internal fun ChoiceChip(
             selected -> colors.primary
             else -> colors.onSurface.copy(alpha = if (isDark) 0.09f else 0.059f)
         },
-        animationSpec = tween(durationMillis = 160),
+        animationSpec = tween(durationMillis = 145),
         label = "choice_chip_container",
     )
     val content by animateColorAsState(
@@ -47,9 +47,9 @@ internal fun ChoiceChip(
             !enabled && selected -> colors.disabledOnPrimary
             !enabled -> colors.disabledOnSecondaryVariant
             selected -> colors.onPrimary
-            else -> colors.onSurfaceSecondary
+            else -> colors.onSurfaceVariantSummary
         },
-        animationSpec = tween(durationMillis = 160),
+        animationSpec = tween(durationMillis = 145),
         label = "choice_chip_content",
     )
     Text(
@@ -62,6 +62,6 @@ internal fun ChoiceChip(
             .semantics { this.selected = selected }
             .squircleSurface(color = container, cornerRadius = 16.dp)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 7.dp),
+            .padding(horizontal = 14.dp, vertical = 8.dp),
     )
 }

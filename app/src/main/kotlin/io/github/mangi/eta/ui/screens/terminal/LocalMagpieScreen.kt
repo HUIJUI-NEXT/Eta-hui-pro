@@ -61,7 +61,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import top.yukonga.miuix.kmp.basic.BasicComponent
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
-import top.yukonga.miuix.kmp.basic.Card
+import io.github.mangi.eta.ui.components.EtaCard
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.InfiniteProgressIndicator
 import top.yukonga.miuix.kmp.basic.SmallTitle
@@ -533,7 +533,7 @@ internal fun LocalMagpieScreen(
                 SmallTitle(stringResource(R.string.magpie_group_manage))
             }
             item(key = "manage-card") {
-                Card(
+                EtaCard(
                     modifier = Modifier
                         .padding(horizontal = 12.dp)
                         .padding(bottom = 12.dp),
@@ -591,7 +591,7 @@ internal fun LocalMagpieScreen(
                 SmallTitle(stringResource(R.string.magpie_group_maintenance))
             }
             item(key = "maintenance-card") {
-                Card(
+                EtaCard(
                     modifier = Modifier
                         .padding(horizontal = 12.dp)
                         .padding(bottom = 12.dp),
@@ -672,7 +672,7 @@ private fun MagpieStatusCard(
     actionEnabled: Boolean,
     onAction: () -> Unit,
 ) {
-    Card(
+    EtaCard(
         modifier = Modifier
             .padding(horizontal = 12.dp)
             .padding(top = 8.dp, bottom = 12.dp),

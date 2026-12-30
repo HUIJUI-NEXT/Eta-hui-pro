@@ -19,6 +19,10 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -90,7 +94,8 @@ fun ScaffoldPage(
     }
 
     Scaffold(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize().pageSurface(),
+        containerColor = Color.Transparent,
         topBar = {
             AdaptiveTopAppBar(
                 title = title,
@@ -186,7 +191,8 @@ fun PageScaffold(
     }
 
     Scaffold(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize().pageSurface(),
+        containerColor = Color.Transparent,
         topBar = {
             AdaptiveTopAppBar(
                 title = title,
@@ -213,6 +219,17 @@ fun PageScaffold(
             }
             overlay()
         }
+    }
+}
+
+@Composable
+private fun Modifier.pageSurface(): Modifier {
+    val palette = MiuixTheme.colorScheme
+    val surface = palette.surface
+    val top = if (surface == Color.Black) surface else lerp(surface, palette.primary, 0.045f)
+    return drawWithCache {
+        val gradient = Brush.verticalGradient(listOf(top, surface), endY = 270.dp.toPx())
+        onDrawBehind { drawRect(gradient) }
     }
 }
 

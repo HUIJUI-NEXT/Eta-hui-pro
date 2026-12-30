@@ -71,7 +71,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import top.yukonga.miuix.kmp.basic.BasicComponent
 import top.yukonga.miuix.kmp.basic.BasicComponentDefaults
-import top.yukonga.miuix.kmp.basic.Card
+import io.github.mangi.eta.ui.components.EtaCard
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.SmallTitle
 import top.yukonga.miuix.kmp.basic.Switch
@@ -494,7 +494,7 @@ internal fun McpServerDetailScreen(
             )
             val selectedAuthIndex = authModes.indexOf(server.authorizationType).coerceAtLeast(0)
             SmallTitle(stringResource(R.string.mcp_server_settings))
-            Card(
+            EtaCard(
                 modifier = Modifier
                     .padding(horizontal = 12.dp)
                     .padding(bottom = 12.dp),
@@ -596,7 +596,7 @@ internal fun McpServerDetailScreen(
 
         server.toolsTruncationReason?.let { reason ->
             item(key = "tools-truncated") {
-                Card(
+                EtaCard(
                     modifier = Modifier
                         .padding(horizontal = 12.dp)
                         .padding(bottom = 12.dp),
@@ -612,7 +612,7 @@ internal fun McpServerDetailScreen(
 
         if (server.tools.isEmpty()) {
             item(key = "tools-empty") {
-                Card(
+                EtaCard(
                     modifier = Modifier
                         .padding(horizontal = 12.dp)
                         .padding(bottom = 12.dp),
@@ -643,7 +643,7 @@ internal fun McpServerDetailScreen(
         }
 
         item(key = "delete") {
-            Card(
+            EtaCard(
                 modifier = Modifier
                     .padding(horizontal = 12.dp)
                     .padding(top = 4.dp, bottom = 12.dp),
