@@ -10,6 +10,25 @@
 
 [Изменения интерфейса в 52 файлах](https://github.com/HUIJUI-NEXT/Eta-hui-pro/commit/5796ab59bab65a896e9b425bcbe9a5145c1c8c30) · [Проверка и результаты тестов](UI-CHANGES.md) · [EtaCard.kt](../app/src/main/kotlin/io/github/mangi/eta/ui/components/EtaCard.kt)
 
+## Интерфейс v5.2.0
+
+На снимках показана стандартная версия Eta HUI Pro v5.2.0. Нажмите на изображение, чтобы увеличить его. В версии 4.0.4 из этого репозитория этих плагинов нет.
+
+<table>
+  <tr>
+    <td width="25%" align="center"><a href="../images/v5.2.0/plugin-center.png"><img src="../images/v5.2.0/plugin-center.png" alt="Плагины"></a></td>
+    <td width="25%" align="center"><a href="../images/v5.2.0/image-creator.png"><img src="../images/v5.2.0/image-creator.png" alt="Генерация изображений"></a></td>
+    <td width="25%" align="center"><a href="../images/v5.2.0/video-creator.png"><img src="../images/v5.2.0/video-creator.png" alt="Генерация видео"></a></td>
+    <td width="25%" align="center"><a href="../images/v5.2.0/plugin-center-glass.png"><img src="../images/v5.2.0/plugin-center-glass.png" alt="Стеклянная тема"></a></td>
+  </tr>
+  <tr>
+    <td align="center">Плагины</td>
+    <td align="center">Генерация изображений</td>
+    <td align="center">Генерация видео</td>
+    <td align="center">Стеклянная тема</td>
+  </tr>
+</table>
+
 ## Примеры оформления
 
 На изображениях показан дизайн HUI Pro. Некоторые элементы, включая выбор обоев, настройку глубины рассуждений и операции с рабочей областью, показаны только для иллюстрации.

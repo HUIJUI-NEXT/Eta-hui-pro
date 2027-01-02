@@ -10,6 +10,25 @@
 
 [檢視 52 個檔案的介面差異](https://github.com/HUIJUI-NEXT/Eta-hui-pro/commit/5796ab59bab65a896e9b425bcbe9a5145c1c8c30) · [驗證方式與測試結果](UI-CHANGES.md) · [EtaCard.kt](../app/src/main/kotlin/io/github/mangi/eta/ui/components/EtaCard.kt)
 
+## v5.2.0 介面預覽
+
+以下為 Eta HUI Pro v5.2.0 標準版的畫面。點選圖片即可放大。本儲存庫的 4.0.4 介面版不包含這些外掛程式。
+
+<table>
+  <tr>
+    <td width="25%" align="center"><a href="../images/v5.2.0/plugin-center.png"><img src="../images/v5.2.0/plugin-center.png" alt="外掛程式中心"></a></td>
+    <td width="25%" align="center"><a href="../images/v5.2.0/image-creator.png"><img src="../images/v5.2.0/image-creator.png" alt="AI 生圖"></a></td>
+    <td width="25%" align="center"><a href="../images/v5.2.0/video-creator.png"><img src="../images/v5.2.0/video-creator.png" alt="AI 影片"></a></td>
+    <td width="25%" align="center"><a href="../images/v5.2.0/plugin-center-glass.png"><img src="../images/v5.2.0/plugin-center-glass.png" alt="玻璃主題"></a></td>
+  </tr>
+  <tr>
+    <td align="center">外掛程式中心</td>
+    <td align="center">AI 生圖</td>
+    <td align="center">AI 影片</td>
+    <td align="center">玻璃主題</td>
+  </tr>
+</table>
+
 ## 介面設計參考
 
 下圖展示 HUI Pro 的設計。桌布選擇、思考強度和工作區操作等完整互動不在移植範圍內。

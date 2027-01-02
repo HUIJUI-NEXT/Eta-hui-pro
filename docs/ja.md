@@ -10,6 +10,25 @@
 
 [UI の変更点を見る（52 ファイル）](https://github.com/HUIJUI-NEXT/Eta-hui-pro/commit/5796ab59bab65a896e9b425bcbe9a5145c1c8c30) · [検証方法とテスト結果](UI-CHANGES.md) · [EtaCard.kt](../app/src/main/kotlin/io/github/mangi/eta/ui/components/EtaCard.kt)
 
+## v5.2.0 画面プレビュー
+
+Eta HUI Pro v5.2.0 標準版の画面です。画像をクリックすると拡大できます。このリポジトリの 4.0.4 UI 版には、これらのプラグインは含まれていません。
+
+<table>
+  <tr>
+    <td width="25%" align="center"><a href="../images/v5.2.0/plugin-center.png"><img src="../images/v5.2.0/plugin-center.png" alt="プラグイン一覧"></a></td>
+    <td width="25%" align="center"><a href="../images/v5.2.0/image-creator.png"><img src="../images/v5.2.0/image-creator.png" alt="AI 画像生成"></a></td>
+    <td width="25%" align="center"><a href="../images/v5.2.0/video-creator.png"><img src="../images/v5.2.0/video-creator.png" alt="AI 動画生成"></a></td>
+    <td width="25%" align="center"><a href="../images/v5.2.0/plugin-center-glass.png"><img src="../images/v5.2.0/plugin-center-glass.png" alt="ガラステーマ"></a></td>
+  </tr>
+  <tr>
+    <td align="center">プラグイン一覧</td>
+    <td align="center">AI 画像生成</td>
+    <td align="center">AI 動画生成</td>
+    <td align="center">ガラステーマ</td>
+  </tr>
+</table>
+
 ## デザイン例
 
 画像は HUI Pro のデザイン資料です。壁紙の選択、推論強度の調整、ワークスペース操作など、画像内の一部の機能は移植の対象外です。

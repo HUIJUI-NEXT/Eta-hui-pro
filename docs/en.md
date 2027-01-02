@@ -10,6 +10,25 @@ This edition brings HUI Pro’s light and dark palettes, translucent cards, chat
 
 [Review the 52-file UI diff](https://github.com/HUIJUI-NEXT/Eta-hui-pro/commit/5796ab59bab65a896e9b425bcbe9a5145c1c8c30) · [Verification and tests](UI-CHANGES.md) · [EtaCard.kt](../app/src/main/kotlin/io/github/mangi/eta/ui/components/EtaCard.kt)
 
+## v5.2.0 preview
+
+These screenshots show the standard edition of Eta HUI Pro v5.2.0. Select an image to enlarge it. The 4.0.4 UI edition in this repository does not include these plugins.
+
+<table>
+  <tr>
+    <td width="25%" align="center"><a href="../images/v5.2.0/plugin-center.png"><img src="../images/v5.2.0/plugin-center.png" alt="Plugin center"></a></td>
+    <td width="25%" align="center"><a href="../images/v5.2.0/image-creator.png"><img src="../images/v5.2.0/image-creator.png" alt="AI images"></a></td>
+    <td width="25%" align="center"><a href="../images/v5.2.0/video-creator.png"><img src="../images/v5.2.0/video-creator.png" alt="AI video"></a></td>
+    <td width="25%" align="center"><a href="../images/v5.2.0/plugin-center-glass.png"><img src="../images/v5.2.0/plugin-center-glass.png" alt="Glass theme"></a></td>
+  </tr>
+  <tr>
+    <td align="center">Plugin center</td>
+    <td align="center">AI images</td>
+    <td align="center">AI video</td>
+    <td align="center">Glass theme</td>
+  </tr>
+</table>
+
 ## Design references
 
 These images show the original HUI Pro design. Some interactions shown here, including the wallpaper picker, reasoning controls and workspace actions, are outside the scope of the visual changes.

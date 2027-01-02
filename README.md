@@ -18,6 +18,25 @@
 
 [查看 52 个界面文件的改动](https://github.com/HUIJUI-NEXT/Eta-hui-pro/commit/5796ab59bab65a896e9b425bcbe9a5145c1c8c30) · [核对源码与测试结果](docs/UI-CHANGES.md) · [阅读上游说明](README_UPSTREAM.md)
 
+## v5.2.0 界面预览
+
+这四张图来自 Eta HUI Pro v5.2.0 标准版。点击可查看大图。仓库里的 4.0.4 界面版不包含这些插件。
+
+<table>
+  <tr>
+    <td width="25%" align="center"><a href="images/v5.2.0/plugin-center.png"><img src="images/v5.2.0/plugin-center.png" alt="插件中心"></a></td>
+    <td width="25%" align="center"><a href="images/v5.2.0/image-creator.png"><img src="images/v5.2.0/image-creator.png" alt="AI 生图"></a></td>
+    <td width="25%" align="center"><a href="images/v5.2.0/video-creator.png"><img src="images/v5.2.0/video-creator.png" alt="AI 视频"></a></td>
+    <td width="25%" align="center"><a href="images/v5.2.0/plugin-center-glass.png"><img src="images/v5.2.0/plugin-center-glass.png" alt="玻璃主题"></a></td>
+  </tr>
+  <tr>
+    <td align="center">插件中心</td>
+    <td align="center">AI 生图</td>
+    <td align="center">AI 视频</td>
+    <td align="center">玻璃主题</td>
+  </tr>
+</table>
+
 ## 界面设计
 
 <table>
